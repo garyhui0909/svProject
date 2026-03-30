@@ -25,12 +25,15 @@
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
+            table-layout: fixed;
         }
         th, td {
             border: 1px solid #ddd;
             padding: 8px;
             text-align: left;
             vertical-align: top;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
         th {
             background-color: #f2f2f2;
@@ -225,7 +228,6 @@
         <button class="filter-btn" onclick="filterBy('Gary')">Gary</button>
         <button class="filter-btn" onclick="filterBy('To')">To</button>
         <button class="filter-btn" onclick="filterBy('Cat')">Cat</button>
-        <button class="filter-btn" onclick="filterBy('東師父')">東師父</button>
     </div>
 
     <!-- Navigation bar -->
@@ -446,12 +448,12 @@
                     <tr><th>編號</th><th>項目</th><th>圖片</th><th>負責人</th><th>Action</th><th>備註</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>全屋地板翻新</td><td><a href="images/6001a.jpeg" onclick="openModal(this.href); return false;"><img src="images/6001a.jpeg" width="120" alt="6001a"></a><br><a href="images/6001b.jpeg" onclick="openModal(this.href); return false;"><img src="images/6001b.jpeg" width="120" alt="6001b"></a><br><a href="images/6001c.jpeg" onclick="openModal(this.href); return false;"><img src="images/6001c.jpeg" width="120" alt="6001c"></a><br><a href="images/6001d.jpeg" onclick="openModal(this.href); return false;"><img src="images/6001d.jpeg" width="120" alt="6001d"></a></td><td>東師父</td><td>完成所有裝修後, 最後先做地板</td><td>1. 全屋做珍珠綿，中通板保護地板，窗台及廚房位置，及用保鮮紙，包梳化地櫃及房間櫃，$2300<br>2. 全屋地板做翻新車模，做四浸水晶(磨砂面）330尺，$22尺，要做2天，$7260<br>總共$9560</td></tr>
+                    <tr><td>1</td><td>全屋地板翻新</td><td><a href="images/6001a.jpeg" onclick="openModal(this.href); return false;"><img src="images/6001a.jpeg" width="120" alt="6001a"></a><br><a href="images/6001b.jpeg" onclick="openModal(this.href); return false;"><img src="images/6001b.jpeg" width="120" alt="6001b"></a><br><a href="images/6001c.jpeg" onclick="openModal(this.href); return false;"><img src="images/6001c.jpeg" width="120" alt="6001c"></a><br><a href="images/6001d.jpeg" onclick="openModal(this.href); return false;"><img src="images/6001d.jpeg" width="120" alt="6001d"></a></td><td>Gary</td><td>完成所有裝修後, 最後先搵東師父做地板</td><td>1. 全屋做珍珠綿，中通板保護地板，窗台及廚房位置，及用保鮮紙，包梳化地櫃及房間櫃，$2300<br>2. 全屋地板做翻新車模，做四浸水晶(磨砂面）330尺，$22尺，要做2天，$7260<br>總共$9560</td></tr>
                     <tr><td>2</td><td>全屋深層清潔</td><td></td><td>Gary</td><td>裝修後再搵清潔公司</td><td><a href="https://www.instagram.com/goodservicehk/" target="_blank">https://www.instagram.com/goodservicehk/</a></td></tr>
                     <tr><td>3</td><td>全屋窗簾</td><td></td><td>Cat</td><td></td><td></td></tr>
                     <tr><td>4</td><td>蚊窗</td><td></td><td>Gary</td><td>先去旺角報價, 再決定是否淘寶</td><td><a href="https://www.instagram.com/curtainlolanto?igsh=MXdrdWhxZ2tyYmJlMQ%3D%3D" target="_blank">https://www.instagram.com/curtainlolanto?igsh=MXdrdWhxZ2tyYmJlMQ%3D%3D</a></td></tr>
                     <tr><td>5</td><td>處理媒氣</td><td></td><td>Gary</td><td>最後先搞</td><td></td></tr>
-                    <tr><td>6</td><td>上網</td><td></td><td>Gary</td><td>最後先搞</td><td></td></tr>
+                    <tr><td>6</td><td>處理上網</td><td></td><td>Gary</td><td>最後先搞</td><td></td></tr>
                 </tbody>
             </table>
         </div>
