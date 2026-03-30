@@ -51,7 +51,7 @@
         .modal {
             display: none;
             position: fixed;
-            z-index: 1;
+            z-index: 200;
             left: 0;
             top: 0;
             width: 100%;
@@ -90,7 +90,8 @@
         .section-toilet { background-color: #e0f7fa; padding: 10px; margin-bottom: 20px; }
         .section-kitchen { background-color: #e8f5e8; padding: 10px; margin-bottom: 20px; }
         .section-master { background-color: #fff9c4; padding: 10px; margin-bottom: 20px; }
-        .section-door { background-color: #fce4ec; padding: 10px; margin-bottom: 20px; }
+        .section-bedroom { background-color: #fff3e0; padding: 10px; margin-bottom: 20px; }
+        .section-living { background-color: #fce4ec; padding: 10px; margin-bottom: 20px; }
         .section-wall { background-color: #e0f2f1; padding: 10px; margin-bottom: 20px; }
         .section-light { background-color: #f3e5f5; padding: 10px; margin-bottom: 20px; }
         .section-other { background-color: #f5f5f5; padding: 10px; margin-bottom: 20px; }
@@ -109,7 +110,7 @@
             .table-container img {
                 width: 100px; /* Smaller images on mobile */
             }
-            .section-toilet, .section-kitchen, .section-master, .section-door, .section-wall, .section-light, .section-other {
+            .section-toilet, .section-kitchen, .section-master, .section-bedroom, .section-living, .section-wall, .section-light, .section-other {
                 padding: 5px;
             }
         }
@@ -169,6 +170,49 @@
         tr.row-hidden {
             display: none;
         }
+        /* Column widths for all data tables */
+        table th:nth-child(1), table td:nth-child(1) { width: 5%; }
+        table th:nth-child(2), table td:nth-child(2) { width: 10%; }
+        table th:nth-child(3), table td:nth-child(3) { width: 15%; }
+        table th:nth-child(4), table td:nth-child(4) { width: 10%; }
+        table th:nth-child(5), table td:nth-child(5) { width: 30%; }
+        table th:nth-child(6), table td:nth-child(6) { width: 30%; }
+        /* Navigation bar */
+        .nav-bar {
+            position: sticky;
+            top: 50px;
+            z-index: 99;
+            background-color: #fafafa;
+            padding: 7px 0 7px 0;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .nav-bar label {
+            font-weight: bold;
+            font-size: 14px;
+            color: #555;
+            white-space: nowrap;
+        }
+        .nav-bar .nav-btn {
+            padding: 4px 13px;
+            border: 1px solid #bbb;
+            border-radius: 14px;
+            background: #fff;
+            cursor: pointer;
+            font-size: 13px;
+            color: #333;
+            transition: background 0.2s, color 0.2s;
+            white-space: nowrap;
+        }
+        .nav-bar .nav-btn:hover {
+            background: #555;
+            color: #fff;
+            border-color: #555;
+        }
     </style>
 </head>
 <body>
@@ -180,6 +224,22 @@
         <button class="filter-btn active" onclick="filterBy('all')">全部</button>
         <button class="filter-btn" onclick="filterBy('Gary')">Gary</button>
         <button class="filter-btn" onclick="filterBy('To')">To</button>
+        <button class="filter-btn" onclick="filterBy('Cat')">Cat</button>
+        <button class="filter-btn" onclick="filterBy('東師父')">東師父</button>
+    </div>
+
+    <!-- Navigation bar -->
+    <div class="nav-bar">
+        <label>快捷：</label>
+        <button class="nav-btn" onclick="scrollToSection('sec-toilet')">🚿 廁所</button>
+        <button class="nav-btn" onclick="scrollToSection('sec-kitchen')">🍳 廚房</button>
+        <button class="nav-btn" onclick="scrollToSection('sec-master')">🛏 主人房</button>
+        <button class="nav-btn" onclick="scrollToSection('sec-bedroom')">🪑 細房</button>
+        <button class="nav-btn" onclick="scrollToSection('sec-living')">🛋 客飯廳</button>
+        <button class="nav-btn" onclick="scrollToSection('sec-wall')">🎨 全屋油牆</button>
+        <button class="nav-btn" onclick="scrollToSection('sec-light')">💡 全屋燈</button>
+        <button class="nav-btn" onclick="scrollToSection('sec-other')">📦 其他雜項</button>
+        <button class="nav-btn" onclick="scrollToSection('sec-done')">✅ 已完成</button>
     </div>
 
     <!-- Modal -->
@@ -216,6 +276,15 @@
             }
         });
 
+        // Scroll to section with offset for sticky bars
+        function scrollToSection(id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            var offset = 110; // height of filter bar + nav bar
+            var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+        }
+
         // Filter rows by 負責人
         function filterBy(person) {
             // Update active button
@@ -245,7 +314,7 @@
         }
     </script>
 
-    <div class="section-toilet">
+    <div id="sec-toilet" class="section-toilet">
         <div class="table-container">
             <h2>廁所</h2>
             <table>
@@ -266,7 +335,7 @@
         </div>
     </div>
 
-    <div class="section-kitchen">
+    <div id="sec-kitchen" class="section-kitchen">
         <div class="table-container">
             <h2>廚房</h2>
             <table>
@@ -286,7 +355,7 @@
         </div>
     </div>
 
-    <div class="section-master">
+    <div id="sec-master" class="section-master">
         <div class="table-container">
             <h2>主人房</h2>
             <table>
@@ -301,22 +370,42 @@
         </div>
     </div>
 
-    <div class="section-door">
+    <div id="sec-bedroom" class="section-bedroom">
         <div class="table-container">
-            <h2>大門</h2>
+            <h2>細房</h2>
             <table>
                 <thead>
                     <tr><th>編號</th><th>項目</th><th>圖片</th><th>負責人</th><th>Action</th><th>備註</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>換電子門鎖</td><td><a href="images/3001.jpeg" onclick="openModal(this.href); return false;"><img src="images/3001.jpeg" width="120" alt="3001"></a></td><td>Gary</td><td>所有裝修完成,最後先約安裝</td><td>已買, 包安裝</td></tr>
-                    <tr><td>2</td><td>換安全扣</td><td><a href="images/3002.jpeg" onclick="openModal(this.href); return false;"><img src="images/3002.jpeg" width="120" alt="3002"></a></td><td>Gary</td><td>淘寶搵</td><td></td></tr>
+                    <tr><td>1</td><td>電動書枱</td><td></td><td>Gary</td><td>買新</td><td></td></tr>
+                    <tr><td>2</td><td>開放式衣櫃</td><td></td><td>Gary</td><td>買新</td><td></td></tr>
+                    <tr><td>3</td><td>琴</td><td></td><td>Gary</td><td>搵公司搬過去新居,諗好擺放位置</td><td></td></tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <div class="section-wall">
+    <div id="sec-living" class="section-living">
+        <div class="table-container">
+            <h2>客飯廳</h2>
+            <table>
+                <thead>
+                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>負責人</th><th>Action</th><th>備註</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>大門-換電子門鎖</td><td><a href="images/3001.jpeg" onclick="openModal(this.href); return false;"><img src="images/3001.jpeg" width="120" alt="3001"></a></td><td>Gary</td><td>所有裝修完成,最後先約安裝</td><td>已買, 包安裝</td></tr>
+                    <tr><td>2</td><td>大門-換安全扣</td><td><a href="images/3002.jpeg" onclick="openModal(this.href); return false;"><img src="images/3002.jpeg" width="120" alt="3002"></a></td><td>Gary</td><td>淘寶搵</td><td></td></tr>
+                    <tr><td>3</td><td>電視機</td><td></td><td>Gary</td><td>最後先買</td><td></td></tr>
+                    <tr><td>4</td><td>抽濕機</td><td></td><td>Gary</td><td>最後先買</td><td></td></tr>
+                    <tr><td>5</td><td>電視地櫃</td><td><a href="images/6005a.jpeg" onclick="openModal(this.href); return false;"><img src="images/6005a.jpeg" width="120" alt="6005a"></a></td><td>Gary</td><td>換新</td><td></td></tr>
+                    <tr><td>6</td><td>餐枱</td><td><a href="images/6006a.jpeg" onclick="openModal(this.href); return false;"><img src="images/6006a.jpeg" width="120" alt="6006a"></a><br><a href="images/6006b.jpeg" onclick="openModal(this.href); return false;"><img src="images/6006b.jpeg" width="120" alt="6006b"></a></td><td>Gary</td><td>買新</td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="sec-wall" class="section-wall">
         <div class="table-container">
             <h2>全屋油牆</h2>
             <table>
@@ -332,7 +421,7 @@
         </div>
     </div>
 
-    <div class="section-light">
+    <div id="sec-light" class="section-light">
         <div class="table-container">
             <h2>全屋燈</h2>
             <table>
@@ -349,7 +438,7 @@
         </div>
     </div>
 
-    <div class="section-other">
+    <div id="sec-other" class="section-other">
         <div class="table-container">
             <h2>其他雜項</h2>
             <table>
@@ -357,20 +446,18 @@
                     <tr><th>編號</th><th>項目</th><th>圖片</th><th>負責人</th><th>Action</th><th>備註</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>全屋地板翻新</td><td></td><td></td><td></td><td>搵東師父,大約$10000</td></tr>
-                    <tr><td>2</td><td>全屋深層清潔</td><td></td><td></td><td></td><td>裝修後再搵清潔公司,大約$3000 - 4000</td></tr>
-                    <tr><td>3</td><td>電視機</td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td>4</td><td>抽濕機</td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td>5</td><td>電視地櫃</td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td>6</td><td>餐枱</td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td>7</td><td>細房(書枱/衣櫃)</td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td>8</td><td>蚊窗</td><td></td><td></td><td></td><td>https://www.instagram.com/curtainlolanto?igsh=MXdrdWhxZ2tyYmJlMQ%3D%3D</td></tr>
+                    <tr><td>1</td><td>全屋地板翻新</td><td><a href="images/6001a.jpeg" onclick="openModal(this.href); return false;"><img src="images/6001a.jpeg" width="120" alt="6001a"></a><br><a href="images/6001b.jpeg" onclick="openModal(this.href); return false;"><img src="images/6001b.jpeg" width="120" alt="6001b"></a><br><a href="images/6001c.jpeg" onclick="openModal(this.href); return false;"><img src="images/6001c.jpeg" width="120" alt="6001c"></a><br><a href="images/6001d.jpeg" onclick="openModal(this.href); return false;"><img src="images/6001d.jpeg" width="120" alt="6001d"></a></td><td>東師父</td><td>完成所有裝修後, 最後先做地板</td><td>1. 全屋做珍珠綿，中通板保護地板，窗台及廚房位置，及用保鮮紙，包梳化地櫃及房間櫃，$2300<br>2. 全屋地板做翻新車模，做四浸水晶(磨砂面）330尺，$22尺，要做2天，$7260<br>總共$9560</td></tr>
+                    <tr><td>2</td><td>全屋深層清潔</td><td></td><td>Gary</td><td>裝修後再搵清潔公司</td><td><a href="https://www.instagram.com/goodservicehk/" target="_blank">https://www.instagram.com/goodservicehk/</a></td></tr>
+                    <tr><td>3</td><td>全屋窗簾</td><td></td><td>Cat</td><td></td><td></td></tr>
+                    <tr><td>4</td><td>蚊窗</td><td></td><td>Gary</td><td>先去旺角報價, 再決定是否淘寶</td><td><a href="https://www.instagram.com/curtainlolanto?igsh=MXdrdWhxZ2tyYmJlMQ%3D%3D" target="_blank">https://www.instagram.com/curtainlolanto?igsh=MXdrdWhxZ2tyYmJlMQ%3D%3D</a></td></tr>
+                    <tr><td>5</td><td>處理媒氣</td><td></td><td>Gary</td><td>最後先搞</td><td></td></tr>
+                    <tr><td>6</td><td>上網</td><td></td><td>Gary</td><td>最後先搞</td><td></td></tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <div class="section-done">
+    <div id="sec-done" class="section-done">
         <div class="table-container">
             <h2>✅ 已完成</h2>
             <table>
