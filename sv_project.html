@@ -60,12 +60,16 @@
             background-color: rgba(0,0,0,0.9);
         }
         .modal-content {
-            margin: auto;
             display: block;
             width: auto;
             height: auto;
-            max-width: 100%;
-            max-height: 100%;
+            max-width: 90%;
+            max-height: 90vh;
+            margin: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
         }
         .close {
             position: absolute;
@@ -90,6 +94,7 @@
         .section-wall { background-color: #e0f2f1; padding: 10px; margin-bottom: 20px; }
         .section-light { background-color: #f3e5f5; padding: 10px; margin-bottom: 20px; }
         .section-other { background-color: #f5f5f5; padding: 10px; margin-bottom: 20px; }
+        .section-done { background-color: #e8f5e9; padding: 10px; margin-bottom: 20px; border-left: 5px solid #4caf50; }
         /* Responsive design */
         @media (max-width: 768px) {
             body {
@@ -124,10 +129,58 @@
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
         }
+        /* Filter bar */
+        .filter-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #fff;
+            padding: 10px 0 10px 0;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ccc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .filter-bar label {
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .filter-bar .filter-btn {
+            padding: 6px 16px;
+            border: 1px solid #aaa;
+            border-radius: 20px;
+            background: #f2f2f2;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .filter-bar .filter-btn:hover {
+            background: #007bff;
+            color: #fff;
+            border-color: #007bff;
+        }
+        .filter-bar .filter-btn.active {
+            background: #007bff;
+            color: #fff;
+            border-color: #007bff;
+        }
+        tr.row-hidden {
+            display: none;
+        }
     </style>
 </head>
 <body>
     <h1>曉暉花園裝修備忘</h1>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+        <label>負責人篩選：</label>
+        <button class="filter-btn active" onclick="filterBy('all')">全部</button>
+        <button class="filter-btn" onclick="filterBy('Gary')">Gary</button>
+        <button class="filter-btn" onclick="filterBy('To')">To</button>
+    </div>
 
     <!-- Modal -->
     <div id="myModal" class="modal">
@@ -155,6 +208,41 @@
                 modal.style.display = "none";
             }
         }
+
+        // Close modal when pressing ESC key
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+
+        // Filter rows by 負責人
+        function filterBy(person) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(function(btn) {
+                btn.classList.remove('active');
+                if ((btn.textContent.trim() === person) || (person === 'all' && btn.textContent.trim() === '全部')) {
+                    btn.classList.add('active');
+                }
+            });
+            // Show/hide rows in all tables (excluding 已完成 header row with 完成日期)
+            document.querySelectorAll('tbody tr').forEach(function(row) {
+                if (person === 'all') {
+                    row.classList.remove('row-hidden');
+                } else {
+                    // 負責人 is the 4th td (index 3)
+                    var cells = row.querySelectorAll('td');
+                    if (cells.length >= 4) {
+                        var responsible = cells[3].textContent.trim();
+                        if (responsible === person || responsible === '') {
+                            row.classList.remove('row-hidden');
+                        } else {
+                            row.classList.add('row-hidden');
+                        }
+                    }
+                }
+            });
+        }
     </script>
 
     <div class="section-toilet">
@@ -162,17 +250,17 @@
             <h2>廁所</h2>
             <table>
                 <thead>
-                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>備注</th></tr>
+                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>負責人</th><th>Action</th><th>備註</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>天花邊框</td><td><a href="images/0001.jpeg" onclick="openModal(this.href); return false;"><img src="images/0001.jpeg" width="120" alt="0001"></a></td><td>嘗試油漆翻新</td></tr>
-                    <tr><td>2</td><td>浴室寶</td><td><a href="images/0002a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0002a.jpeg" width="120" alt="0002a"></a><br><a href="images/0002b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0002b.jpeg" width="120" alt="0002b"></a></td><td>保留,嘗試拆開清潔 <br>(參考圖片: <br><a href="#" data-src="images/0002-R1.jpeg" onclick="openModal(this.dataset.src); return false;">0002-R1.jpeg</a><br><a href="#" data-src="images/0002-R2.jpeg" onclick="openModal(this.dataset.src); return false;">0002-R2.jpeg</a><br><a href="#" data-src="images/0002-R3.jpeg" onclick="openModal(this.dataset.src); return false;">0002-R3.jpeg</a><br><a href="#" data-src="images/0002-R4.jpeg" onclick="openModal(this.dataset.src); return false;">0002-R4.jpeg</a>)<br>將來換浴室寶時,再決定是否加抽氣扇</td></tr>
-                    <tr><td>3</td><td>換面盤去水位+喉管+水龍頭</td><td><a href="images/0003a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0003a.jpeg" width="120" alt="0003a"></a><br><a href="images/0003b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0003b.jpeg" width="120" alt="0003b"></a><br><a href="images/0003c.jpeg" onclick="openModal(this.href); return false;"><img src="images/0003c.jpeg" width="120" alt="0003c"></a></td><td></td></tr>
-                    <tr><td>4</td><td>櫃門生鏽胶位,手抽</td><td><a href="images/0004a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0004a.jpeg" width="120" alt="0004a"></a><br><a href="images/0004b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0004b.jpeg" width="120" alt="0004b"></a><br><a href="images/0004c.jpeg" onclick="openModal(this.href); return false;"><img src="images/0004c.jpeg" width="120" alt="0004c"></a></td><td>淘寶搵<br>手抽 x 8, 生鏽胶位 x 4</td></tr>
-                    <tr><td>5</td><td>天花燈</td><td><a href="images/0005a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0005a.jpeg" width="120" alt="0005a"></a><br><a href="images/0005b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0005b.jpeg" width="120" alt="0005b"></a><br><a href="images/0005c.jpeg" onclick="openModal(this.href); return false;"><img src="images/0005c.jpeg" width="120" alt="0005c"></a></td><td>淘寶或旺角搵<br>20cm x 3(廁所1+廚房2), 17cm x 1(廁所)</td></tr>
-                    <tr><td>6</td><td>廁所門</td><td><a href="images/0006a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0006a.jpeg" width="120" alt="0006a"></a><br><a href="images/0006b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0006b.jpeg" width="120" alt="0006b"></a></td><td>旺角搵 <br>(參考圖片: <br><a href="#" data-src="images/0006-R1.jpeg" onclick="openModal(this.dataset.src); return false;">0006-R1.jpeg</a><br><a href="#" data-src="images/0006-R2.jpeg" onclick="openModal(this.dataset.src); return false;">0006-R2.jpeg</a>)<br>1220 (門+鎖) + 1500(安裝) + 200(拆舊門)</td></tr>
-                    <tr><td>7</td><td>鏡燈</td><td><a href="images/0007a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0007a.jpeg" width="120" alt="0007a"></a><br><a href="images/0007b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0007b.jpeg" width="120" alt="0007b"></a></td><td>一邊燈壞左, 睇下拆左佢定換</td></tr>
-                    <tr><td>8</td><td>廁紙架, 毛巾架, 花灑, 水制</td><td><a href="images/0008a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0008a.jpeg" width="120" alt="0008a"></a><br><a href="images/0008b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0008b.jpeg" width="120" alt="0008b"></a><br><a href="images/0008c.jpeg" onclick="openModal(this.href); return false;"><img src="images/0008c.jpeg" width="120" alt="0008c"></a><br><a href="images/0008d.jpeg" onclick="openModal(this.href); return false;"><img src="images/0008d.jpeg" width="120" alt="0008d"></a><br><a href="images/0008e.jpeg" onclick="openModal(this.href); return false;"><img src="images/0008e.jpeg" width="120" alt="0008e"></a></td><td>淘寶或旺角搵<br>毛巾架: 孔洞長度大約56cm<br>牆邊的洞: 遲d決定封左佢定掛個架</td></tr>
+                    <tr><td>1</td><td>天花邊框</td><td><a href="images/0001.jpeg" onclick="openModal(this.href); return false;"><img src="images/0001.jpeg" width="120" alt="0001"></a></td><td>To</td><td>嘗試油漆翻新</td><td></td></tr>
+                    <tr><td>2</td><td>浴室寶</td><td><a href="images/0002a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0002a.jpeg" width="120" alt="0002a"></a><br><a href="images/0002b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0002b.jpeg" width="120" alt="0002b"></a></td><td>Gary</td><td>換新(<a href="https://www.price.com.hk/product.php?p=525446" target="_blank">price.com.hk</a>), 並決定是否加抽氣扇</td><td>(參考圖片: <br><a href="#" data-src="images/0002-R1.jpeg" onclick="openModal(this.dataset.src); return false;">0002-R1.jpeg</a><br><a href="#" data-src="images/0002-R2.jpeg" onclick="openModal(this.dataset.src); return false;">0002-R2.jpeg</a><br><a href="#" data-src="images/0002-R3.jpeg" onclick="openModal(this.dataset.src); return false;">0002-R3.jpeg</a><br><a href="#" data-src="images/0002-R4.jpeg" onclick="openModal(this.dataset.src); return false;">0002-R4.jpeg</a>)</td></tr>
+                    <tr><td>3</td><td>換面盤去水位+喉管</td><td><a href="images/0003a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0003a.jpeg" width="120" alt="0003a"></a><br><a href="images/0003b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0003b.jpeg" width="120" alt="0003b"></a><br><a href="images/0003c.jpeg" onclick="openModal(this.href); return false;"><img src="images/0003c.jpeg" width="120" alt="0003c"></a></td><td>To</td><td>換喉管</td><td>已換去水位</td></tr>
+                    <tr><td>4</td><td>櫃門生鏽胶位,手抽</td><td><a href="images/0004a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0004a.jpeg" width="120" alt="0004a"></a><br><a href="images/0004b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0004b.jpeg" width="120" alt="0004b"></a><br><a href="images/0004c.jpeg" onclick="openModal(this.href); return false;"><img src="images/0004c.jpeg" width="120" alt="0004c"></a></td><td>Gary</td><td>淘寶搵, 手抽 x 8, 生鏽胶位 x 4</td><td></td></tr>
+                    <tr><td>5</td><td>天花燈</td><td><a href="images/0005a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0005a.jpeg" width="120" alt="0005a"></a><br><a href="images/0005b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0005b.jpeg" width="120" alt="0005b"></a><br><a href="images/0005c.jpeg" onclick="openModal(this.href); return false;"><img src="images/0005c.jpeg" width="120" alt="0005c"></a></td><td>Gary</td><td>淘寶搵, 嘗試搵下有無可以自己換既燈罩</td><td>20cm x 3(廁所1+廚房2), 17cm x 1(廁所)</td></tr>
+                    <tr><td>6</td><td>廁所門</td><td><a href="images/0006a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0006a.jpeg" width="120" alt="0006a"></a><br><a href="images/0006b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0006b.jpeg" width="120" alt="0006b"></a></td><td>Gary</td><td>旺角搵</td><td>(參考圖片: <br><a href="#" data-src="images/0006-R1.jpeg" onclick="openModal(this.dataset.src); return false;">0006-R1.jpeg</a><br><a href="#" data-src="images/0006-R2.jpeg" onclick="openModal(this.dataset.src); return false;">0006-R2.jpeg</a>)<br>1220 (門+鎖) + 1500(安裝) + 200(拆舊門)</td></tr>
+                    <tr><td>7</td><td>鏡燈</td><td><a href="images/0007a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0007a.jpeg" width="120" alt="0007a"></a><br><a href="images/0007b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0007b.jpeg" width="120" alt="0007b"></a></td><td>Gary</td><td>叫To拆落來望下,睇下有無損壞, 再決定是否換新</td><td></td></tr>
+                    <tr><td>8</td><td>廁紙架, 毛巾架, 花灑, 水制</td><td><a href="images/0008a.jpeg" onclick="openModal(this.href); return false;"><img src="images/0008a.jpeg" width="120" alt="0008a"></a><br><a href="images/0008b.jpeg" onclick="openModal(this.href); return false;"><img src="images/0008b.jpeg" width="120" alt="0008b"></a><br><a href="images/0008c.jpeg" onclick="openModal(this.href); return false;"><img src="images/0008c.jpeg" width="120" alt="0008c"></a><br><a href="images/0008d.jpeg" onclick="openModal(this.href); return false;"><img src="images/0008d.jpeg" width="120" alt="0008d"></a><br><a href="images/0008e.jpeg" onclick="openModal(this.href); return false;"><img src="images/0008e.jpeg" width="120" alt="0008e"></a></td><td>Gary</td><td>淘寶或旺角搵</td><td>毛巾架: 孔洞長度大約56cm<br>牆邊的洞: 遲d決定封左佢定掛個架</td></tr>
                 </tbody>
             </table>
         </div>
@@ -183,16 +271,16 @@
             <h2>廚房</h2>
             <table>
                 <thead>
-                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>備注</th></tr>
+                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>負責人</th><th>Action</th><th>備註</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>升盤</td><td><a href="images/1001.jpeg" onclick="openModal(this.href); return false;"><img src="images/1001.jpeg" width="120" alt="1001"></a></td><td>整體:116 x 50 cm, 左盤：30 x 40cm, 右盤：40 x 40cm<br>拆左舊盤出來, 睇下個隆幾大, 再去淘寶或旺角配</td></tr>
-                    <tr><td>2</td><td>抽油煙機</td><td><a href="images/1002.jpeg" onclick="openModal(this.href); return false;"><img src="images/1002.jpeg" width="120" alt="1002"></a></td><td>90x10cm. 洞15cm<br><br>(參考圖片: <br><a href="#" data-src="images/1002-R1.jpeg" onclick="openModal(this.dataset.src); return false;">1002-R1.jpeg</a><br><a href="#" data-src="images/1002-R2.jpeg" onclick="openModal(this.dataset.src); return false;">1002-R2.jpeg</a>)</td></tr>
-                    <tr><td>3</td><td>廚房熱水爐</td><td></td><td>Larry公司買</td></tr>
-                    <tr><td>4</td><td>櫃門手柄, 生鏽胶位</td><td><a href="images/1003a.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003a.jpeg" width="120" alt="1003a"></a><br>27.5cm x 2<br><br><a href="images/1003b.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003b.jpeg" width="120" alt="1003b"></a><br>62cm x 2<br><br><a href="images/1003c.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003c.jpeg" width="120" alt="1003c"></a><br>23cm x 2<br><br><a href="images/1003d.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003d.jpeg" width="120" alt="1003d"></a><br>單孔，長10cm x 1<br><br><a href="images/1003e.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003e.jpeg" width="120" alt="1003e"></a><br>6cm x 4, 28cm x 2<br><br><a href="images/1003f.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003f.jpeg" width="120" alt="1003f"></a><br><a href="images/1003g.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003g.jpeg" width="120" alt="1003g"></a><br>60cm</td><td></td></tr>
-                    <tr><td>5</td><td>換摺門</td><td><a href="images/1004.jpeg" onclick="openModal(this.href); return false;"><img src="images/1004.jpeg" width="120" alt="1004"></a></td><td>旺角搵 <br>(參考圖片: <br><a href="#" data-src="images/1004-R1.jpeg" onclick="openModal(this.dataset.src); return false;">1004-R1.jpeg</a><br><a href="#" data-src="images/1004-R2.jpeg" onclick="openModal(this.dataset.src); return false;">1004-R2.jpeg</a><br><a href="#" data-src="images/1004-R3.jpeg" onclick="openModal(this.dataset.src); return false;">1004-R3.jpeg</a><br><a href="#" data-src="images/1004-R4.jpeg" onclick="openModal(this.dataset.src); return false;">1004-R4.jpeg</a><br><a href="#" data-src="images/1004-R5.jpeg" onclick="openModal(this.dataset.src); return false;">1004-R5.jpeg</a>)<br>3300+1500(安裝) + 400(拆+掉舊門)</td></tr>
-                    <tr><td>6</td><td>天花燈</td><td><a href="images/1005.jpeg" onclick="openModal(this.href); return false;"><img src="images/1005.jpeg" width="120" alt="1005"></a></td><td></td></tr>
-                    <tr><td>7</td><td>加濾水器</td><td></td><td>已買, 包安裝</td></tr>
+                    <tr><td>1</td><td>升盤</td><td><a href="images/1001.jpeg" onclick="openModal(this.href); return false;"><img src="images/1001.jpeg" width="120" alt="1001"></a><br><a href="images/1001b.jpeg" onclick="openModal(this.href); return false;"><img src="images/1001b.jpeg" width="120" alt="1001b"></a></td><td>Gary</td><td>淘寶或旺角搵</td><td>整體:116 x 50 cm, 左盤：30 x 40cm, 右盤：40 x 40cm<br>拆左舊盤出來, 睇下個隆幾大, 再去淘寶或旺角配</td></tr>
+                    <tr><td>2</td><td>抽油煙機</td><td><a href="images/1002.jpeg" onclick="openModal(this.href); return false;"><img src="images/1002.jpeg" width="120" alt="1002"></a></td><td>Gary</td><td>藍田訂,包安裝</td><td>90x10cm. 洞15cm<br><br>(參考圖片: <br><a href="#" data-src="images/1002-R1.jpeg" onclick="openModal(this.dataset.src); return false;">1002-R1.jpeg</a><br><a href="#" data-src="images/1002-R2.jpeg" onclick="openModal(this.dataset.src); return false;">1002-R2.jpeg</a>)</td></tr>
+                    <tr><td>3</td><td>廚房熱水爐</td><td></td><td>To</td><td>公司訂貨</td><td>Larry公司買</td></tr>
+                    <tr><td>4</td><td>櫃門手柄, 生鏽胶位</td><td><a href="images/1003a.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003a.jpeg" width="120" alt="1003a"></a><br>27.5cm x 2<br><br><a href="images/1003b.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003b.jpeg" width="120" alt="1003b"></a><br>62cm x 2<br><br><a href="images/1003c.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003c.jpeg" width="120" alt="1003c"></a><br>23cm x 2<br><br><a href="images/1003d.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003d.jpeg" width="120" alt="1003d"></a><br>單孔，長10cm x 1<br><br><a href="images/1003e.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003e.jpeg" width="120" alt="1003e"></a><br>6cm x 4, 28cm x 2<br><br><a href="images/1003f.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003f.jpeg" width="120" alt="1003f"></a><br><a href="images/1003g.jpeg" onclick="openModal(this.href); return false;"><img src="images/1003g.jpeg" width="120" alt="1003g"></a><br>60cm</td><td>Gary</td><td>淘寶或旺角搵</td><td></td></tr>
+                    <tr><td>5</td><td>換摺門</td><td><a href="images/1004.jpeg" onclick="openModal(this.href); return false;"><img src="images/1004.jpeg" width="120" alt="1004"></a></td><td>Gary</td><td>決定是否保留</td><td>(參考圖片: <br><a href="#" data-src="images/1004-R1.jpeg" onclick="openModal(this.dataset.src); return false;">1004-R1.jpeg</a><br><a href="#" data-src="images/1004-R2.jpeg" onclick="openModal(this.dataset.src); return false;">1004-R2.jpeg</a><br><a href="#" data-src="images/1004-R3.jpeg" onclick="openModal(this.dataset.src); return false;">1004-R3.jpeg</a><br><a href="#" data-src="images/1004-R4.jpeg" onclick="openModal(this.dataset.src); return false;">1004-R4.jpeg</a><br><a href="#" data-src="images/1004-R5.jpeg" onclick="openModal(this.dataset.src); return false;">1004-R5.jpeg</a>)<br>3300+1500(安裝) + 400(拆+掉舊門)</td></tr>
+                    <tr><td>6</td><td>天花燈</td><td><a href="images/1005.jpeg" onclick="openModal(this.href); return false;"><img src="images/1005.jpeg" width="120" alt="1005"></a></td><td>Gary</td><td>淘寶搵, 嘗試搵下有無可以自己換既燈罩</td><td></td></tr>
+                    <tr><td>7</td><td>加濾水器</td><td></td><td>Gary</td><td>先送貨上曉暉</td><td>已買, 包安裝</td></tr>
                 </tbody>
             </table>
         </div>
@@ -203,11 +291,11 @@
             <h2>主人房</h2>
             <table>
                 <thead>
-                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>備注</th></tr>
+                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>負責人</th><th>Action</th><th>備註</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>換冷氣</td><td><a href="images/2001.jpeg" onclick="openModal(this.href); return false;"><img src="images/2001.jpeg" width="120" alt="2001"></a></td><td></td></tr>
-                    <tr><td>2</td><td>嘗試修補油漆</td><td><a href="images/2002a.jpeg" onclick="openModal(this.href); return false;"><img src="images/2002a.jpeg" width="120" alt="2002a"></a><br><a href="images/2002b.jpeg" onclick="openModal(this.href); return false;"><img src="images/2002b.jpeg" width="120" alt="2002b"></a></td><td></td></tr>
+                    <tr><td>1</td><td>換冷氣</td><td><a href="images/2001.jpeg" onclick="openModal(this.href); return false;"><img src="images/2001.jpeg" width="120" alt="2001"></a></td><td>Gary</td><td>換新(<a href="https://www.price.com.hk/product.php?p=657064" target="_blank">price.com.hk</a>)</td><td></td></tr>
+                    <tr><td>2</td><td>嘗試修補油漆</td><td><a href="images/2002a.jpeg" onclick="openModal(this.href); return false;"><img src="images/2002a.jpeg" width="120" alt="2002a"></a><br><a href="images/2002b.jpeg" onclick="openModal(this.href); return false;"><img src="images/2002b.jpeg" width="120" alt="2002b"></a></td><td>To</td><td></td><td></td></tr>
                 </tbody>
             </table>
         </div>
@@ -218,11 +306,11 @@
             <h2>大門</h2>
             <table>
                 <thead>
-                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>備注</th></tr>
+                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>負責人</th><th>Action</th><th>備註</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>換電子門鎖</td><td><a href="images/3001.jpeg" onclick="openModal(this.href); return false;"><img src="images/3001.jpeg" width="120" alt="3001"></a></td><td>已買, 包安裝</td></tr>
-                    <tr><td>2</td><td>換安全扣</td><td><a href="images/3002.jpeg" onclick="openModal(this.href); return false;"><img src="images/3002.jpeg" width="120" alt="3002"></a></td><td></td></tr>
+                    <tr><td>1</td><td>換電子門鎖</td><td><a href="images/3001.jpeg" onclick="openModal(this.href); return false;"><img src="images/3001.jpeg" width="120" alt="3001"></a></td><td>Gary</td><td>所有裝修完成,最後先約安裝</td><td>已買, 包安裝</td></tr>
+                    <tr><td>2</td><td>換安全扣</td><td><a href="images/3002.jpeg" onclick="openModal(this.href); return false;"><img src="images/3002.jpeg" width="120" alt="3002"></a></td><td>Gary</td><td>淘寶搵</td><td></td></tr>
                 </tbody>
             </table>
         </div>
@@ -233,12 +321,12 @@
             <h2>全屋油牆</h2>
             <table>
                 <thead>
-                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>備注</th></tr>
+                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>負責人</th><th>Action</th><th>備註</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>主人房</td><td><a href="images/4001a.jpeg" onclick="openModal(this.href); return false;"><img src="images/4001a.jpeg" width="120" alt="4001a"></a><br><a href="images/4001b.jpeg" onclick="openModal(this.href); return false;"><img src="images/4001b.jpeg" width="120" alt="4001b"></a></td><td></td></tr>
-                    <tr><td>2</td><td>細房</td><td><a href="images/4002.jpeg" onclick="openModal(this.href); return false;"><img src="images/4002.jpeg" width="120" alt="4002"></a></td><td></td></tr>
-                    <tr><td>3</td><td>客飯廳</td><td><a href="images/4003a.jpeg" onclick="openModal(this.href); return false;"><img src="images/4003a.jpeg" width="120" alt="4003a"></a><br><a href="images/4003b.jpeg" onclick="openModal(this.href); return false;"><img src="images/4003b.jpeg" width="120" alt="4003b"></a></td><td></td></tr>
+                    <tr><td>1</td><td>主人房</td><td><a href="images/4001a.jpeg" onclick="openModal(this.href); return false;"><img src="images/4001a.jpeg" width="120" alt="4001a"></a><br><a href="images/4001b.jpeg" onclick="openModal(this.href); return false;"><img src="images/4001b.jpeg" width="120" alt="4001b"></a></td><td>Gary</td><td>決定顏色, 買油漆</td><td></td></tr>
+                    <tr><td>2</td><td>細房</td><td><a href="images/4002.jpeg" onclick="openModal(this.href); return false;"><img src="images/4002.jpeg" width="120" alt="4002"></a></td><td>Gary</td><td>決定顏色, 買油漆</td><td></td></tr>
+                    <tr><td>3</td><td>客飯廳</td><td><a href="images/4003a.jpeg" onclick="openModal(this.href); return false;"><img src="images/4003a.jpeg" width="120" alt="4003a"></a><br><a href="images/4003b.jpeg" onclick="openModal(this.href); return false;"><img src="images/4003b.jpeg" width="120" alt="4003b"></a></td><td>Gary</td><td>決定顏色, 買油漆</td><td></td></tr>
                 </tbody>
             </table>
         </div>
@@ -249,12 +337,13 @@
             <h2>全屋燈</h2>
             <table>
                 <thead>
-                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>備注</th></tr>
+                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>負責人</th><th>Action</th><th>備註</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>主人房</td><td><a href="images/5001.jpeg" onclick="openModal(this.href); return false;"><img src="images/5001.jpeg" width="120" alt="5001"></a></td><td></td></tr>
-                    <tr><td>2</td><td>細房</td><td><a href="images/5002.jpeg" onclick="openModal(this.href); return false;"><img src="images/5002.jpeg" width="120" alt="5002"></a></td><td></td></tr>
-                    <tr><td>3</td><td>客飯廳</td><td><a href="images/5003a.jpeg" onclick="openModal(this.href); return false;"><img src="images/5003a.jpeg" width="120" alt="5003a"></a><br><a href="images/5003b.jpeg" onclick="openModal(this.href); return false;"><img src="images/5003b.jpeg" width="120" alt="5003b"></a></td><td>保留</td></tr>
+                    <tr><td>1</td><td>主人房</td><td><a href="images/5001.jpeg" onclick="openModal(this.href); return false;"><img src="images/5001.jpeg" width="120" alt="5001"></a></td><td>Gary</td><td>淘寶或旺角搵</td><td></td></tr>
+                    <tr><td>2</td><td>細房</td><td><a href="images/5002.jpeg" onclick="openModal(this.href); return false;"><img src="images/5002.jpeg" width="120" alt="5002"></a></td><td>Gary</td><td>淘寶或旺角搵</td><td></td></tr>
+                    <tr><td>3</td><td>客飯廳</td><td><a href="images/5003a.jpeg" onclick="openModal(this.href); return false;"><img src="images/5003a.jpeg" width="120" alt="5003a"></a><br><a href="images/5003b.jpeg" onclick="openModal(this.href); return false;"><img src="images/5003b.jpeg" width="120" alt="5003b"></a></td><td>Gary</td><td>保留</td><td></td></tr>
+                    <tr><td>4</td><td>走廊燈</td><td></td><td>Gary</td><td>淘寶或旺角搵</td><td></td></tr>
                 </tbody>
             </table>
         </div>
@@ -265,17 +354,31 @@
             <h2>其他雜項</h2>
             <table>
                 <thead>
-                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>備注</th></tr>
+                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>負責人</th><th>Action</th><th>備註</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>全屋地板翻新</td><td></td><td>搵東師父,大約$10000</td></tr>
-                    <tr><td>2</td><td>全屋深層清潔</td><td></td><td>裝修後再搵清潔公司,大約$3000 - 4000</td></tr>
-                    <tr><td>3</td><td>電視機</td><td></td><td></td></tr>
-                    <tr><td>4</td><td>抽濕機</td><td></td><td></td></tr>
-                    <tr><td>5</td><td>電視地櫃</td><td></td><td></td></tr>
-                    <tr><td>6</td><td>餐枱</td><td></td><td></td></tr>
-                    <tr><td>7</td><td>細房(書枱/衣櫃)</td><td></td><td></td></tr>
-                    <tr><td>8</td><td>蚊窗</td><td></td><td>https://www.instagram.com/curtainlolanto?igsh=MXdrdWhxZ2tyYmJlMQ%3D%3D</td></tr>
+                    <tr><td>1</td><td>全屋地板翻新</td><td></td><td></td><td></td><td>搵東師父,大約$10000</td></tr>
+                    <tr><td>2</td><td>全屋深層清潔</td><td></td><td></td><td></td><td>裝修後再搵清潔公司,大約$3000 - 4000</td></tr>
+                    <tr><td>3</td><td>電視機</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>4</td><td>抽濕機</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>5</td><td>電視地櫃</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>6</td><td>餐枱</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>7</td><td>細房(書枱/衣櫃)</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>8</td><td>蚊窗</td><td></td><td></td><td></td><td>https://www.instagram.com/curtainlolanto?igsh=MXdrdWhxZ2tyYmJlMQ%3D%3D</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-done">
+        <div class="table-container">
+            <h2>✅ 已完成</h2>
+            <table>
+                <thead>
+                    <tr><th>編號</th><th>項目</th><th>圖片</th><th>負責人</th><th>完成日期</th><th>備註</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
                 </tbody>
             </table>
         </div>
